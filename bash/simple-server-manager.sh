@@ -37,21 +37,17 @@ rem_server(){
 
 # Here i count the elements index on the array
 count_server(){
-	server_indexes=("${!servers[@]}")
-	count=0
+    server_indexes=("${!servers[@]}")
 
-	while [[ "$count" -lt "${#server_indexes[@]}" ]]; do
-		index=${server_indexes[$count]}
+    for index in "${server_indexes[@]}"; do
 
-		if [[ "${servers[$count]}" == "NetworkServer" ]]; then
-		echo "Skiped Server: ${servers[$index]}"
-		count=$((count+1))
-		continue
-		fi
+        if [[ "${servers[$index]}" == "NetworkServer" ]]; then
+            echo "Skipped Server: ${servers[$index]}"
+            continue
+        fi
 
-	echo "Index: $index | ${servers[$index]}"
-	count=$((count+1))
-	done
+        echo "Index: $index | ${servers[$index]}"
+    done
 }
 # If i want print three server onth the array list this way i can do
 stop_server(){
@@ -72,18 +68,15 @@ stop_server(){
 
 #if i want hide a or more server  in the array list this way i can do 
 con_server(){
-	num=0
-	while [[ "$num" -lt "${#servers[@]}" ]]; do
-		if [[ $num -eq 2 ||  $num -eq 3 ]]; then
-			echo "Skiped server: ${servers[$num]}"
-				num=$((num+1))
-			continue
-		else
-			echo "Delete or Skipped the server"
-		fi
-	echo "Server: ${servers[$num]}"
-	num=$((num+1))
-	done
+    for index in "${!servers[@]}"; do
+
+        if [[ "$index" -eq 2 || "$index" -eq 3 ]]; then
+            echo "Skipped Server: ${servers[$index]}"
+            continue
+        fi
+
+        echo "Server: ${servers[$index]}"
+    done
 }
 #counting index number and reaming index on the array
 vali_index(){
