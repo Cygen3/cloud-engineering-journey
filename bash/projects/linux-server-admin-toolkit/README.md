@@ -37,3 +37,30 @@ This module collects basic information about the Linux system.
 ### Script Location
 
 `scripts/system-health.sh`
+
+
+## Assignment 2: CPU Load Monitoring
+
+### Purpose
+
+This feature monitors the system's CPU load averages to help administrators understand the server's workload.
+
+### Information Collected
+
+- 1-minute load average
+- 5-minute load average
+- 15-minute load average
+
+### Linux Command Used
+
+`/proc/loadavg` provides the system's load average information.
+
+`awk` extracts the required load average values from the file.
+
+### Script Function
+
+`cpu_load_info()`
+
+### Output
+
+The CPU load information is displayed as part of the System Health Report.

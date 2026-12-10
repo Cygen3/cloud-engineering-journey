@@ -48,6 +48,17 @@ mem_info(){
 	echo "RAM AND SWAP USAGE: ${sys_info[4]}"
 }
 
+cpu_load_info(){
+	echo " CPU LOAD INFORMATION"
+	echo "-----------------------"
+	load_1min=$(awk '{print $1}' /proc/loadavg)
+	load_5min=$(awk '{print $2}' /proc/loadavg)
+	load_15min=$(awk '{print $3}' /proc/loadavg)
+	echo "1-minute Load Average: $load_1min"
+	echo "5-minute Load Average: $load_5min"
+	echo "15-minute Load Average: $load_15min"
+}
+
 dis_info(){
 	echo " DISK INFORMATION"
         echo "--------------------"
@@ -55,6 +66,7 @@ dis_info(){
 	echo ""
 	echo "${sys_info[5]}"
 }
+
 
 design_sys
 date_info
@@ -67,6 +79,9 @@ up_info
 
 echo ""
 mem_info
+
+echo ""
+cpu_load_info
 
 echo ""
 dis_info
