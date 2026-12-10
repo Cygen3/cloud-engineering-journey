@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+# System Information collector
+
+set -euo pipefail
+
+sys_info=(
+	"$(date)"
+	"$(hostname)"
+	"$(whoami)"
+	"$(uptime)"
+	"$(free -h)"
+	"$(df -h)"
+)
+
+design_sys(){
+	echo "====================================="
+	echo " SYSTEM HEALTH REPORT"
+	echo "====================================="
+}
+
+design_end(){
+	echo "====================================="
+	echo " REPORT COMPLETED"
+	echo "====================================="
+}
+
+date_info() {
+	echo ""
+	echo "Current System date: ${sys_info[0]}"
+}
+
+host_user_info() {
+	echo " SYSTEM INFORMATION"
+        echo "--------------------"
+	echo "Computer | Server name: ${sys_info[1]}"
+	echo "Current User name is: ${sys_info[2]}"
+}
+
+up_info(){
+	echo " UPTIME INFORMATION"
+	echo "--------------------"
+	echo "System running time is: ${sys_info[3]}"
+}
+
+mem_info(){
+	echo " MEMORY INFORMATION"
+        echo "--------------------"
+	echo "RAM AND SWAP USAGE: ${sys_info[4]}"
+}
+
+dis_info(){
+	echo " DISK INFORMATION"
+        echo "--------------------"
+	echo "FILESYSTEM DISK USAGE:"
+	echo ""
+	echo "${sys_info[5]}"
+}
+
+design_sys
+date_info
+
+echo ""
+host_user_info
+
+echo ""
+up_info
+
+echo ""
+mem_info
+
+echo ""
+dis_info
+
+echo ""
+design_end
