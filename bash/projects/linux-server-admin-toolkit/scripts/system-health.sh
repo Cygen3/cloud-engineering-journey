@@ -45,7 +45,11 @@ up_info(){
 mem_info(){
 	echo " MEMORY INFORMATION"
         echo "--------------------"
-	echo "RAM AND SWAP USAGE: ${sys_info[4]}"
+	echo "RAM AND SWAP USAGE:"
+	echo "${sys_info[4]}" | awk 'NR==2 {print "Total RAM:", $2, "| Used RAM:", $3, "| Available RAM:", $7}'
+	echo ""
+	echo "SWAP INFORMATION:"
+	echo "${sys_info[4]}" | awk 'NR==3 {print "Total Swap:", $2, "| Used Swap:", $3, "| Free Swap:", $4}'
 }
 
 cpu_load_info(){
@@ -65,6 +69,9 @@ dis_info(){
 	echo "FILESYSTEM DISK USAGE:"
 	echo ""
 	echo "${sys_info[5]}"
+	echo ""
+	echo "ROOT FILESYSTEM SUMMARY:"
+	echo "${sys_info[5]}" | awk '$6 == "/" {print "Total:", $2, "| Used:", $3, "| Available:", $4, "| Usage:", $5}'
 }
 
 

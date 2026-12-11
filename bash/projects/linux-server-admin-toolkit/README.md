@@ -1,16 +1,41 @@
 # Linux Server Administration Toolkit
 
-## Project Overview
+## 1. Project Overview
 
-The Linux Server Administration Toolkit is a Bash-based project designed to automate basic Linux server administration and monitoring tasks.
+The Linux Server Administration Toolkit is a practical Linux administration project developed using Bash scripting.
 
-The purpose of this project is to collect system information, monitor server health, and simplify common administration activities using Linux
-commands and Bash scripting.
+The project aims to automate common server administration tasks, monitor system resources, troubleshoot issues and simplify routine operations.
 
+It is developed through seven practical modules based on real-world IT Infrastructure and Linux System Administration activities.
 
-## Project Features
+## 2. Project Objectives
 
-The toolkit is planned to include the following features:
+- Learn Linux system administration.
+- Automate routine administrative tasks.
+- Monitor system resources and server health.
+- Develop practical Bash scripting skills.
+- Improve troubleshooting skills.
+- Build reusable administration tools.
+
+## 3. Technologies Used
+
+**Operating System**
+
+- Ubuntu Linux – Development and testing environment.
+
+**Programming and Scripting**
+
+- Bash – Automation and Linux administration scripts.
+- AWK – Text processing and data extraction.
+
+**Version Control and Hosting**
+
+- Git – Tracking project changes and maintaining version history.
+- GitHub – Hosting project code and documentation.
+
+## 4. Project Modules
+
+The project consists of seven modules:
 
 1. System Health Monitoring
 2. Server Management
@@ -18,49 +43,76 @@ The toolkit is planned to include the following features:
 4. Service Management
 5. Log Management
 6. Backup Management
-7. System Report Generation
+7. Reporting and Integration
 
+## 5. Project Structure
 
-## Module 1: System Health Monitoring
+```text
+linux-server-admin-toolkit/
+├── backups/
+├── logs/
+├── reports/
+├── docs/
+│   ├── part-01-system-health/
+│   │   └── README.md
+│   ├── part-02-server-management/
+│   │   └── README.md
+│   ├── part-03-process-management/
+│   │   └── README.md
+│   ├── part-04-service-management/
+│   │   └── README.md
+│   ├── part-05-log-management/
+│   │   └── README.md
+│   ├── part-06-backup-management/
+│   │   └── README.md
+│   └── part-07-reporting-integration/
+│       └── README.md
+├── scripts/
+│   ├── admin-toolkit.sh
+│   └── system-health.sh
+└── README.md
+```
 
-This module collects basic information about the Linux system.
+*The documentation folders will be created as each module is developed.*
 
-### Information Collected
+## 6. How to Run
 
-- Current system date and time
-- Hostname
-- Current logged-in username
-- System uptime and load average
-- RAM and swap usage
-- Filesystem disk usage
+Navigate to the project directory:
 
-### Script Location
+```bash
+cd bash/projects/linux-server-admin-toolkit
+```
 
-`scripts/system-health.sh`
+Run the main administration toolkit:
 
+```bash
+bash scripts/admin-toolkit.sh
+```
 
-## Assignment 2: CPU Load Monitoring
+Run system health monitoring directly:
 
-### Purpose
+```bash
+bash scripts/system-health.sh
+```
 
-This feature monitors the system's CPU load averages to help administrators understand the server's workload.
+## 7. Detailed Documentation
 
-### Information Collected
+Each module has its own documentation containing assignment details, Linux commands, implementation explanations, testing procedures and results.
 
-- 1-minute load average
-- 5-minute load average
-- 15-minute load average
+- [Part 1 – System Health Monitoring](docs/part-01-system-health/README.md)
+- [Part 2 – Server Management](docs/part-02-server-management/README.md)
+- [Part 3 – Process Management](docs/part-03-process-management/README.md)
+- [Part 4 – Service Management](docs/part-04-service-management/README.md)
+- [Part 5 – Log Management](docs/part-05-log-management/README.md)
+- [Part 6 – Backup Management](docs/part-06-backup-management/README.md)
+- [Part 7 – Reporting and Integration](docs/part-07-reporting-integration/README.md)
 
-### Linux Command Used
+*Documentation links will become active as the respective files are created.*
 
-`/proc/loadavg` provides the system's load average information.
+## 8. Project Information
 
-`awk` extracts the required load average values from the file.
-
-### Script Function
-
-`cpu_load_info()`
-
-### Output
-
-The CPU load information is displayed as part of the System Health Report.
+- **Project:** Linux Server Administration Toolkit
+- **Language:** Bash
+- **Environment:** Ubuntu Linux
+- **Version Control:** Git
+- **Repository Hosting:** GitHub
