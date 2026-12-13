@@ -18,17 +18,31 @@ Checks CPU load to understand the processing workload of the system and identify
 
 **Command:** `uptime`
 
+**Warning:** Displays an alert when the 1-minute load average exceeds the available CPU core count.
+
 ### 3. RAM and Swap Monitoring
 
 Checks total, used and available RAM and swap memory. This helps identify memory consumption and possible memory shortages.
 
 **Commands:** `free`, `awk`
 
+**Warning:** Displays an alert when RAM usage exceeds 80%.
+
 ### 4. Disk Usage Monitoring
 
 Checks total, used and available filesystem storage, including root filesystem usage. This helps identify low disk space.
 
 **Commands:** `df`, `awk`
+
+### 5. Disk Usage Warning
+
+Checks root filesystem usage against an 80% warning threshold.
+Displays a warning when disk usage exceeds the threshold.
+Otherwise, reports that disk usage is normal.
+
+**Commands:** `df`, `awk`
+
+**Bash concepts:** Variables, command substitution and conditional statements.
 
 ## Tools Used
 
