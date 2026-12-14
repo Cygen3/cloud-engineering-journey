@@ -9,7 +9,7 @@ sys_info=(
 	"$(whoami)"
 	"$(uptime)"
 	"$(free -h)"
-	"$(df -h)"
+	"$(df -h /)"
 )
 
 design_sys(){
@@ -50,8 +50,10 @@ mem_info(){
 	echo "${sys_info[4]}" | awk 'NR==2 {print "Total RAM:", $2, "| Used RAM:", $3, "| Available RAM:", $7}'
 	echo "RAM usage: ${ram_usage}%"
 	if awk -v usage="$ram_usage" 'BEGIN {exit !(usage>80)}'; then
+		ram_status="WARNING"
 		echo "Alert! RAM usage is high"
 	else
+		ram_status="NORMAL"
 		echo "RAM usage is normal"
 	fi
 	echo ""
@@ -71,8 +73,10 @@ cpu_load_info(){
 	echo "5-minute Load Average: $load_5min"
 	echo "15-minute Load Average: $load_15min"
 	if awk -v load_avg="$load_1min" -v cores="$cpu_count" 'BEGIN {exit !(load_avg>cores)}'; then
+		cpu_status="WARNING"
 		echo "WARNING: CPU load is high"
 	else
+		cpu_status="NORMAL"
 		echo "CPU load is normal"
 	fi
 }
@@ -87,12 +91,36 @@ dis_info(){
 	echo "ROOT FILESYSTEM SUMMARY:"
 	disk_usage=$(echo "${sys_info[5]}" | awk '$6 == "/" {gsub(/%/, "", $5); print $5}')
 	if [ "$disk_usage" -gt 80 ]; then
+		disk_status="WARNING"
 		echo "WARNING: Disk usage is high!"
 	else
+		disk_status="NORMAL"
 		echo "Disk usage is normal."
 	fi
 	echo "${sys_info[5]}" | awk '$6 == "/" {print "Total:", $2, "| Used:", $3, "| Available:", $4, "| Usage:", $5}'
 }
+
+health_summary(){
+	echo ""
+	echo "======================================"
+	echo " ALERT SUMMARY"
+	echo "======================================"
+	echo "RAM: $ram_status"
+	echo "CPU: $cpu_status"
+	echo "DISK: $disk_status"
+
+	if [[ "$ram_status" == "WARNING" || "$cpu_status" == "WARNING" || "$disk_status" == "WARNING" ]]; then
+		overall_status="WARNING"
+	else
+		overall_status="HEALTHY"
+	fi
+
+	echo ""
+	echo "OVERALL STATUS: $overall_status"
+}
+
+
+
 
 
 design_sys
@@ -112,6 +140,8 @@ cpu_load_info
 
 echo ""
 dis_info
+
+health_summary
 
 echo ""
 design_end

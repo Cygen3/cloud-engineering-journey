@@ -44,6 +44,33 @@ Otherwise, reports that disk usage is normal.
 
 **Bash concepts:** Variables, command substitution and conditional statements.
 
+### 6. Health Report Generation
+
+Generates a system health report automatically using the Bash administration script. The report collects system information, CPU load, RAM and Swap usage, and disk usage.
+
+**Report Location:** `reports/health-report.txt`
+
+**Commands and tools:**
+- `echo` – Displays report headings and information.
+- `>` – Saves script output to a file, replacing its previous contents.
+- `cat` – Displays the generated report.
+- `tail` – Displays the last lines of the report.
+
+**Health Status Monitoring:**
+
+The script stores the status of three system resources:
+
+- **RAM:** Displays WARNING when usage exceeds 80%.
+- **CPU:** Displays WARNING when the 1-minute load average exceeds the available CPU core count.
+- **Disk:** Displays WARNING when root filesystem usage exceeds 80%.
+
+An overall health status is generated:
+
+- **HEALTHY:** All three resources are normal.
+- **WARNING:** At least one resource has a warning.
+
+The report is generated automatically by executing the main system health script.
+
 ## Tools Used
 
 - **Bash:** Automates system monitoring tasks.
