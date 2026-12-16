@@ -8,21 +8,23 @@ This part focuses on monitoring Linux system resources using Bash scripting. It 
 
 ### 1. System Information
 
-Collects basic system details, such as hostname, operating system, kernel version and uptime. This helps administrators identify and understand the server environment.
+Collects basic system details, such as current date, hostname, username and uptime.
 
-**Commands:** `hostname`, `uname`, `uptime`
+**Commands:** `date`, `hostname`, `whoami`, `uptime`
 
 ### 2. CPU Monitoring
 
-Checks CPU load to understand the processing workload of the system and identify unusually high system load.
+Checks CPU load averages to understand the processing workload of the system and identify unusually high system load.
 
-**Command:** `uptime`
+**Commands:** `nproc`, `awk`
+
+**File:** `/proc/loadavg`
 
 **Warning:** Displays an alert when the 1-minute load average exceeds the available CPU core count.
 
 ### 3. RAM and Swap Monitoring
 
-Checks total, used and available RAM and swap memory. This helps identify memory consumption and possible memory shortages.
+Displays RAM and swap memory information and calculates RAM usage as a percentage.
 
 **Commands:** `free`, `awk`
 
@@ -30,52 +32,46 @@ Checks total, used and available RAM and swap memory. This helps identify memory
 
 ### 4. Disk Usage Monitoring
 
-Checks total, used and available filesystem storage, including root filesystem usage. This helps identify low disk space.
+Checks root filesystem usage and displays disk space information.
 
 **Commands:** `df`, `awk`
 
 ### 5. Disk Usage Warning
 
 Checks root filesystem usage against an 80% warning threshold.
-Displays a warning when disk usage exceeds the threshold.
-Otherwise, reports that disk usage is normal.
 
-**Commands:** `df`, `awk`
+Displays a warning when disk usage exceeds the threshold. Otherwise, reports that disk usage is normal.
 
 **Bash concepts:** Variables, command substitution and conditional statements.
 
-### 6. Health Report Generation
+### 6. Health Status Summary
 
-Generates a system health report automatically using the Bash administration script. The report collects system information, CPU load, RAM and Swap usage, and disk usage.
+Displays the status of three system resources:
 
-**Report Location:** `reports/health-report.txt`
-
-**Commands and tools:**
-- `echo` – Displays report headings and information.
-- `>` – Saves script output to a file, replacing its previous contents.
-- `cat` – Displays the generated report.
-- `tail` – Displays the last lines of the report.
-
-**Health Status Monitoring:**
-
-The script stores the status of three system resources:
-
-- **RAM:** Displays WARNING when usage exceeds 80%.
-- **CPU:** Displays WARNING when the 1-minute load average exceeds the available CPU core count.
-- **Disk:** Displays WARNING when root filesystem usage exceeds 80%.
+- **RAM:** WARNING when usage exceeds 80%.
+- **CPU:** WARNING when the 1-minute load average exceeds the available CPU core count.
+- **Disk:** WARNING when root filesystem usage exceeds 80%.
 
 An overall health status is generated:
 
 - **HEALTHY:** All three resources are normal.
 - **WARNING:** At least one resource has a warning.
 
-The report is generated automatically by executing the main system health script.
+**Output:** Currently displayed in the terminal.
+
+**Future Report Location:** `reports/health-report.txt`
 
 ## Tools Used
 
 - **Bash:** Automates system monitoring tasks.
-- **AWK:** Extracts and formats information from command output.
+- **AWK:** Extracts and calculates information.
+- **free:** Displays RAM and swap information.
+- **df:** Displays filesystem disk usage.
+- **nproc:** Displays available processing units.
+- **/proc/loadavg:** Provides CPU load average information.
+
 
 ---
 
-**Development Status:** This project is currently under development. We will update this documentation as we implement and complete the remaining features.
+
+**Development Status:** Part 1 – System Health Monitoring is completed and tested. All seven modules will be connected through the main administration toolkit after individual module development is completed.
